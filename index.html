@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+Header Comment.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Collectibles Shop</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header>
+            <div class="logo">Collectibles Shop</div>
+            <div class="user-actions">
+                <button class="profile-btn">Profile</button>
+                <button class="cart-btn">Cart</button>
+            </div>
+        </header>
+        <main>
+            <div class="search-filter">
+                <input type="text" id="search-bar" placeholder="Search for items...">
+                <select id="sort-select">
+                    <option value="newest">Sort by: Newest</option>
+                    <option value="price-low-high">Sort by: Price (Low to High)</option>
+                    <option value="price-high-low">Sort by: Price (High to Low)</option>
+                </select>
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="pokemon-cards">Pokemon Cards</option>
+                    <option value="sneakers">Sneakers</option>
+                    <option value="vintage-toys">Vintage Toys</option>
+                    <option value="comics">Comics</option>
+                </select>
+            </div>
+
+            <section class="item-list">
+                <div class="item-card">
+                    <img src="placeholder" alt="Item 1">
+                    <h3 class="item-name">Vintage Pokemon Card</h3>
+                    <p class="item-price">$25.00</p>
+                </div>
+                <div class="item-card">
+                    <img src="placeholder" alt="Item 2">
+                    <h3 class="item-name">Nike Air Jordan</h3>
+                    <p class="item-price">$150.00</p>
+                </div>
+                <div class="item-card">
+                    <img src="placeholder" alt="Item 3">
+                    <h3 class="item-name">Marvel Comic #1</h3>
+                    <p class="item-price">$75.00</p>
+                </div>
+                <!-- TODO: replace placeholders with real data in future -->
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
