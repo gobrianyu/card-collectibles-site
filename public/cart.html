@@ -1,29 +1,39 @@
-<!DOCTYPE html>
-<!--TODO: Header Comment-->
+<!--
+  cart.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
 
+  This is the shopping cart page for Card Collectibles.
+  It displays items currently stored in the user's cart,
+  allows quantity editing, removal, and proceeds to checkout.
+  Users who aren't logged in will be prompted to either log in
+  or sign up first before proceeding.
+-->
+
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Collectibles Shop - Your Cart</title>
+    <title>Cart | Card Collectibles</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="cart.js"></script>
   </head>
   <body>
-    <!--Keep Header Constant-->
     <header>
-      <div class="logo">Collectibles Shop</div>
-        <div class="user-actions">
-          <button class="btns">Profile</button>
-          <button class="btns" href="cart.html">Cart</button>
-      </div>
+      <h1>Card Collectibles</h1>
+      <button>Profile</button>
     </header>
-    <main>
-      <h2>Your Cart:</h2>
-      <p><span id="cartcount">0 </span>items</p>
-      <hr>
-      <section id="item-box">
-        <!--Todo: load items with JS based on 'Add to Cart' button-->
-        <p>Loading cart...</p>
-      </section>
+    <main id="cart-container">
+      <h2>Shopping cart</h2>
+      <div id="cart-items"></div>
+      <div id="checkout-box">
+        <h3>Order Summary</h3>
+        <p><strong>Subtotal:</strong> $<span>0.00</span></p>
+        <button>Go to Checkout</button>
+      </div>
     </main>
   </body>
 </html>
