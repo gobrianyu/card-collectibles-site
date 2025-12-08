@@ -1,58 +1,56 @@
-<!DOCTYPE html>
 <!--
-Header Comment.
+  index.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the main landing page for Card Collectibles.
+  It provides search, sorting, filtering, and layout controls
+  for browsing the available trading card products.
 -->
+
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Collectibles Shop</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <header>
-            <div class="logo">Collectibles Shop</div>
-            <div class="user-actions">
-                <button class="btns">Profile</button>
-                <button class="btns" href="cart.html">Cart</button>
-            </div>
-        </header>
-        <main>
-            <div class="search-filter">
-                <input type="text" id="search-bar" placeholder="Search for items...">
-                <select id="sort-select">
-                    <option value="newest">Sort by: Newest</option>
-                    <option value="price-low-high">Sort by: Price (Low to High)</option>
-                    <option value="price-high-low">Sort by: Price (High to Low)</option>
-                </select>
-                <select id="filter-category">
-                    <option value="all">All Categories</option>
-                    <option value="pokemon-cards">Pokemon Cards</option>
-                    <option value="sneakers">Sneakers</option>
-                    <option value="vintage-toys">Vintage Toys</option>
-                    <option value="comics">Comics</option>
-                </select>
-            </div>
-
-            <section class="item-list">
-                <div class="item-card">
-                    <img src="placeholder" alt="Item 1">
-                    <h3 class="item-name">Vintage Pokemon Card</h3>
-                    <p class="item-price">$25.00</p>
-                </div>
-                <div class="item-card">
-                    <img src="placeholder" alt="Item 2">
-                    <h3 class="item-name">Nike Air Jordan</h3>
-                    <p class="item-price">$150.00</p>
-                </div>
-                <div class="item-card">
-                    <img src="placeholder" alt="Item 3">
-                    <h3 class="item-name">Marvel Comic #1</h3>
-                    <p class="item-price">$75.00</p>
-                </div>
-                <!-- TODO: replace placeholders with real data in future -->
-            </section>
-        </main>
-
-        <script src="script.js"></script>
-    </body>
+  <head>
+    <meta charset="utf-8">
+      <title>Card Collectibles</title>
+      <link rel="stylesheet" href="styles.css">
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+      <script src="index.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Card Collectibles</h1>
+      <div>
+        <button id="profile-btn">Login</button>
+        <button id="cart-btn">Cart</button>
+      </div>
+    </header>
+    <main>
+      <div id="search-filter">
+        <input type="text" placeholder="Search for items...">
+        <button id="search-btn">Search</button>
+        <select id="sort-select">
+          <option value="newest">Sort by: Newest</option>
+          <option value="rating">Sort by: Rating</option>
+          <option value="price-asc">Sort by: Price (Low to High)</option>
+          <option value="price-desc">Sort by: Price (High to Low)</option>
+          <option value="name-asc">Sort by: Name (A-Z)</option>
+          <option value="name-desc">Sort by: Name (Z-A)</option>
+        </select>
+        <select id="filter-category">
+          <option value="all">All Categories</option>
+          <option value="lorcana">Disney Lorcana</option>
+          <option value="mtg">Magic: The Gathering</option>
+          <option value="pokemon">Pokémon</option>
+          <option value="pokemon-jp">Pokémon Japan</option>
+          <option value="ygo">Yu-Gi-Oh!</option>
+        </select>
+        <button id="layout-toggle">Switch to List View</button>
+      </div>
+      <p id="results-count">0 results</p>
+      <section id="item-list"></section>
+    </main>
+  </body>
 </html>

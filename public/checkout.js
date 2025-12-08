@@ -85,13 +85,13 @@
     const itemQty = gen("p");
     itemQty.textContent = `Quantity: ${quantity}`;
 
-    const itemTotalEle = gen("p");
-    itemTotalEle.textContent = "$" + itemTotal.toFixed(2);
+    const itemTotalEl = gen("p");
+    itemTotalEl.textContent = "$" + itemTotal.toFixed(2);
 
     const cardInfo = gen("div");
     cardInfo.appendChild(itemName);
     cardInfo.appendChild(itemQty);
-    cardInfo.appendChild(itemTotalEle);
+    cardInfo.appendChild(itemTotalEl);
 
     const card = gen("div");
     card.classList.add("checkout-item-card");
