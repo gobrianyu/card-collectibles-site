@@ -355,9 +355,9 @@
    * Clears the error message box UI.
    */
   function clearMsg() {
-    const errorMsg = id("message");
-    errorMsg.textContent = "";
-    errorMsg.classList.add("hidden");
+    const message = id("message");
+    message.textContent = "";
+    message.classList.add("hidden");
   }
 
   /**
