@@ -1,0 +1,50 @@
+<!--
+  feedback.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the feedback page for Card Collectibles. It allows a user to
+  leave feedback on an item they purchased. It verifies authentication
+  and ensures the requested order/item belongs to the user before
+  displaying the feedback form.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Leave Feedback | Card Collectibles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script defer src="feedback.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Card Collectibles</h1>
+    </header>
+    <main>
+      <div id="feedback-container">
+        <div id="block-card" class="hidden">
+          <h2 id="block-msg"></h2>
+          <button id="return-btn" class="large-btns">Return Home</button>
+        </div>
+        <section id="feedback-form">
+          <h2>Leave Feedback</h2>
+          <p id="item-name"></p>
+          <div id="star-rating">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+          </div>
+          <textarea placeholder="Write your feedback..."></textarea>
+          <button id="submit-btn" class="large-btns">Submit Feedback</button>
+          <p id="error-msg"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

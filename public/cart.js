@@ -158,7 +158,7 @@
   async function getItemInfo(itemId) {
     try {
       const res = await fetch(ITEM_API + itemId);
-      statusCheck(res);
+      await statusCheck(res);
       return await res.json();
     } catch (err) {
       return null;

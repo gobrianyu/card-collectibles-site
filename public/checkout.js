@@ -2,7 +2,7 @@
  * checkout.js
  * ------------------------------
  * Author: Brian Yu
- * Date: 2025-12-07
+ * Date: 2025-12-06
  * CSE 154 AC
  *
  * Handles the checkout process for Card Collectibles.
@@ -18,6 +18,9 @@
   const PROFILE_API = "/profile/info";
   const PURCHASE_API = "/purchase";
   const IMAGE_PATH = "img/";
+  const HOME_PAGE = "index.html";
+  const PROFILE_PAGE = "profile.html";
+  const CART_PAGE = "cart.html";
 
   const REQUIRED_FIELDS = ["name", "address", "city", "zip", "card-number", "exp", "cvv"];
 
@@ -32,8 +35,8 @@
    */
   function init() {
     loadCheckoutItems();
-    qs("h1").addEventListener("click", () => navToPage("index.html"));
-    qs("header button").addEventListener("click", () => navToPage("profile.html"));
+    qs("h1").addEventListener("click", () => navToPage(HOME_PAGE));
+    qs("header button").addEventListener("click", () => navToPage(PROFILE_PAGE));
     id("confirm-btn").addEventListener("click", handlePayment);
   }
 
@@ -44,7 +47,7 @@
     cart = getCart();
     // Navigates home if no items in cart to checkout.
     if (cart.length === 0) {
-      navToPage("index.html");
+      navToPage(HOME_PAGE);
     }
     let total = 0;
     const container = id("order-items");
@@ -119,7 +122,7 @@
           showConfirmation(orderId);
         } else {
           showError("Transaction failed. Returning to cart...");
-          setTimeout(() => navToPage("cart.html"), 2000);
+          setTimeout(() => navToPage(CART_PAGE), 2000);
         }
       }, 2000);
     }
@@ -183,7 +186,7 @@
 
     const returnBtn = gen("button");
     returnBtn.textContent = "Return Home";
-    returnBtn.addEventListener("click", () => navToPage("index.html"));
+    returnBtn.addEventListener("click", () => navToPage(HOME_PAGE));
 
     const container = id("checkout-container");
     container.classList.add("confirmation-box");
@@ -195,8 +198,8 @@
 
 
   /**
-   * Fetches the current user's ID from the server.
-   * @returns {Promise<number>} The user ID.
+   * Fetches the user ID of the currently authenticated user.
+   * @returns {Promise<number|null>} The user ID, or null if authentication failed.
    */
   async function fetchUserId() {
     try {
@@ -208,7 +211,7 @@
       const data = await res.json();
       return data.id;
     } catch (err) {
-      console.error("Error fetching user info:", err);
+      return null;
     }
   }
 
@@ -287,7 +290,7 @@
   async function getItemInfo(id) {
     try {
       const res = await fetch(ITEM_API + id);
-      statusCheck(res);
+      await statusCheck(res);
       const data = await res.json();
       return data;
     } catch (err) {
@@ -314,7 +317,7 @@
    * @param {string} msg - Message to display.
    */
   function showError(msg) {
-    qs(".error-msg").textContent = msg;
+    id("error-msg").textContent = msg;
   }
 
   /**
