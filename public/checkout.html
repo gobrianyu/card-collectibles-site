@@ -1,0 +1,57 @@
+<!--
+  checkout.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the checkout page for Card Collectibles.
+  It displays items the user intends to purchase,
+  shows order totals, taxes, and shipping, and allows
+  the user to enter shipping and payment information.
+  Users can confirm their purchase, after which the
+  order is confirmed and an order ID is shown.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Checkout | Card Collectibles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="checkout.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Card Collectibles</h1>
+      <button>Profile</button>
+    </header>
+    <div id="loading-overlay" class="hidden">Processing Payment...</div>
+    <main id="checkout-container">
+      <h2>Checkout</h2>
+      <section id="order-items"></section>
+      <section id="order-summary">
+        <h3>Order Summary</h3>
+        <div>Items Total<span id="items-total">$0.00</span></div>
+        <div>Tax<span id="tax">$0.00</span></div>
+        <div>Shipping<span>Free</span></div>
+        <hr>
+        <h4>Order Total: $<span>0.00</span></h4>
+      </section>
+      <form id="checkout-form">
+        <h3>Shipping Address</h3>
+        <input type="text" id="name" placeholder="Full name">
+        <input type="text" id="address" placeholder="Street address">
+        <input type="text" id="city" placeholder="City">
+        <input type="text" id="zip" placeholder="ZIP code">
+        <h3>Payment Details</h3>
+        <input type="text" id="card-number" placeholder="Card number">
+        <input type="text" id="exp" placeholder="Expiration date (MM/YY)">
+        <input type="text" id="cvv" placeholder="Security code">
+        <button id="confirm-btn" class="wide-btns">Confirm & Pay</button>
+      </form>
+      <div class="error-msg"></div>
+    </main>
+  </body>
+</html>

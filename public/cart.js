@@ -169,6 +169,7 @@
    * Builds and returns the full cart item card for the given item.
    * @param {Object} item - The item data.
    * @param {number} quantity - Quantity of the item.
+   * @returns {HTMLElement} DOM Element of item card.
    */
   function buildCartItemCard(item, quantity) {
     const card = gen("div");
@@ -313,8 +314,8 @@
   }
 
   /**
-   * Navigates the browser to another page.
-   * @param {string} url - The page URL.
+   * Redirects the browser to a different page.
+   * @param {string} url - URL to navigate to.
    */
   function navToPage(url) {
     window.location.href = url;
