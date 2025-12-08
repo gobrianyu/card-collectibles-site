@@ -30,7 +30,7 @@
    * Initialises the cart page by verifying login,
    * setting up buttons, and loading cart items.
    */
-  function init() {
+  async function init() {
     if (!isAuth()) {
       navToPage(LOGIN_PAGE);
     }
@@ -219,12 +219,30 @@
     const removeBtn = gen("button");
     removeBtn.classList.add("remove-btn");
     removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", () => {removeItem(item.id);});
 
     const info = gen("div");
     info.classList.add("cart-item-info");
     const contentList = [nameLink, price, qtyLabel, qtyInput, removeBtn];
     contentList.forEach(element => info.appendChild(element));
     return info;
+  }
+
+  /**
+   * Removes an item from the cart by ID, updates localStorage,
+   * re-renders the cart, and recalculates subtotal.
+   * @param {number} id - ID of the item to remove.
+   */
+  async function removeItem(id) {
+    let cart = getCart();
+    cart = cart.filter(item => Number(item.id) !== Number(id));
+    saveCart(cart);
+    if (cart.length === 0) {
+      showEmptyCartUI();
+    } else {
+      await renderCart(cart);
+      updateSubtotal();
+    }
   }
 
   /**
@@ -286,7 +304,7 @@
         total += (itemData.price * quantity) / 100;
       }
     }
-    qs("span").textContent = total.toFixed(2);
+    qs("span").textContent = `$${total.toFixed(2)}`;
   }
 
   /**

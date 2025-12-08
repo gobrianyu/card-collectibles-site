@@ -63,9 +63,9 @@
     }
     const tax = total * 0.1;
     total += tax;
-    id("items-total").textContent = "$" + total.toFixed(2);
-    id("tax").textContent = "$" + tax.toFixed(2);
-    qs("h4 span").textContent = total.toFixed(2);
+    id("items-total").textContent = `$${total.toFixed(2)}`;
+    id("tax").textContent = `$${tax.toFixed(2)}`;
+    qs("h4 span").textContent = `$${total.toFixed(2)}`;
   }
 
   /**

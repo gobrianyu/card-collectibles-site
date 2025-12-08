@@ -1,36 +1,63 @@
+<!--
+  item.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the item details page for Card Collectibles. It displays details
+  for a single product, including product image, name, price, category,
+  description, and stock. It also has quantity selection and purchase buttons
+  for authorised users as well as feedback summary and detailed feedback list.
+-->
+
 <!DOCTYPE html>
-<!--TODO: COMMENT-->
 <html lang="en">
   <head>
-      <meta charset="utf-8">
-      <title>Item Details - Collectibles Shop</title>
-      <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <title>Item Details | Card Collectibles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="item.js"></script>
   </head>
   <body>
-      <header>
-          <div class="logo">Collectibles Shop</div>
-          <div class="user-actions">
-              <button class="btns">Profile</button>
-              <button class="btns" href="cart.html">Cart</button>
-          </div>
-      </header>
-
-      <main class="item-details-container">
-          <div class="item-image-section">
-              <img id="item-image" src="https://via.placeholder.com/400x400" alt="Item Image">
-          </div>
-          <div class="item-info-section">
-              <h1 id="item-name">Vintage Pokemon Card</h1>
-              <p id="item-price" class="price">$25.00</p>
-              <p id="item-category" class="category">Category: Pokemon Cards</p>
-              <p id="item-description">
-                  A rare vintage Pokemon card in excellent condition.
-                  Perfect for collectors and fans of the series.
-              </p>
-              <button id="add-to-cart-btn" class="add-cart-btn">Add to Cart</button>
-          </div>
-      </main>
-
-      <script src="item.js"></script>
+    <header>
+      <h1>Card Collectibles</h1>
+      <div>
+        <button id="profile-btn">Profile</button>
+        <button id="cart-btn">Cart</button>
+      </div>
+    </header>
+    <main>
+      <div id="item-view">
+        <div id="item-details-container">
+          <section id="item-image-section">
+            <img id="item-image">
+          </section>
+          <section id="item-info-section">
+            <h2 id="item-name">Loading item...</h2>
+            <p id="item-price">Loading...</p>
+            <p id="item-category">Category: Loading...</p>
+            <p id="item-description">Loading description...</p>
+            <p id="item-stock">Loading stock...</p>
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" value="1" min="1">
+            <button id="add-cart-btn">Add to Cart</button>
+            <button id="buy-now-btn">Buy Now</button>
+            <p id="message"></p>
+          </section>
+        </div>
+        <section id="feedback-section">
+          <h2>Customer Feedback</h2>
+          <div id="feedback-summary"></div>
+          <div id="feedback-list"></div>
+        </section>
+      </div>
+      <div id="404-view" class="hidden">
+        <h1>404</h1>
+        <h2>Item not found</h2>
+        <p>The item you are looking for does not exist or was removed.</p>
+      </div>
+    </main>
   </body>
 </html>
