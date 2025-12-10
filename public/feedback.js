@@ -65,7 +65,7 @@
    * Verifies whether the user is allowed to leave feedback.
    * Checks that feedback has not already been submitted for this
    * transaction and that the user actually purchased the item.
-   * @returns {Promise<{allowed: boolean, reason?: string}>} Returns object containing
+   * @returns {Promise<{boolean, string?}>} Returns object containing
    * whether user is allowed or not and a reason if not.
    */
   async function verifyFeedbackAccess() {

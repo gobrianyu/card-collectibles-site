@@ -42,7 +42,8 @@ app.post("/auth/register", async (req, res) => {
   const email = req.body.email;
   const password = req.body.password;
   if (!username || !email || !password) {
-    res.type("text").status(400).send("Invalid registration data.");
+    res.type("text").status(400)
+      .send("Invalid registration data.");
   }
   let db;
   try {
@@ -53,7 +54,8 @@ app.post("/auth/register", async (req, res) => {
     );
     res.json({success: true});
   } catch (err) {
-    res.type("text").status(500).send("Server error creating user.");
+    res.type("text").status(500)
+      .send("Server error creating user.");
   } finally {
     if (db) {
       await db.close();
@@ -66,21 +68,24 @@ app.post("/auth/login", async (req, res) => {
   const email = req.body.email;
   const password = req.body.password;
   if (!email || !password) {
-    res.type("text").status(400).send("Invalid email or password.");
+    res.type("text").status(400)
+      .send("Invalid email or password.");
   }
   let db;
   try {
-    let db = await getDBConnection();
+    db = await getDBConnection();
     const user = await db.get(
       "SELECT * FROM users WHERE email = ? AND password = ?",
       [email, password]
     );
     if (!user) {
-      res.type("text").status(401).send("Login information is incorrect.");
+      res.type("text").status(401)
+        .send("Login information is incorrect.");
     }
     res.json({success: true, username: user.username});
   } catch (err) {
-    res.type("text").status(500).send("Server error during login.");
+    res.type("text").status(500)
+      .send("Server error during login.");
   } finally {
     if (db) {
       await db.close();
@@ -92,20 +97,24 @@ app.post("/auth/login", async (req, res) => {
 app.post("/profile/info", async (req, res) => {
   const username = req.body.username;
   if (!username) {
-    res.type("text").status(400).send("Invalid username.");
+    res.type("text").status(400)
+      .send("Invalid username.");
   }
   let db;
   try {
     db = await getDBConnection();
     const userInfo = await db.get(
-      "SELECT id, email FROM users WHERE username = ?", [username]
+      "SELECT id, email FROM users WHERE username = ?",
+      [username]
     );
     if (!userInfo) {
-      res.type("text").status(404).send("User not found.");
+      res.type("text").status(404)
+        .send("User not found.");
     }
     res.json(userInfo);
   } catch (err) {
-    res.type("text").status(500).send("Server error fetching user info.");
+    res.type("text").status(500)
+      .send("Server error fetching user info.");
   } finally {
     if (db) {
       await db.close();
@@ -121,7 +130,8 @@ app.get("/products", async (_, res) => {
     const products = await db.all("SELECT * FROM products");
     res.json(products);
   } catch (err) {
-    res.type("text").status(500).send("Server error fetching products.");
+    res.type("text").status(500)
+      .send("Server error fetching products.");
   } finally {
     if (db) {
       await db.close();
@@ -143,7 +153,8 @@ app.get("/products/search", async (req, res) => {
     const products = await db.all(query, params);
     res.json(products);
   } catch (err) {
-    res.type("text").status(500).json("Server error fetching products.");
+    res.type("text").status(500)
+      .json("Server error fetching products.");
   } finally {
     if (db) {
       await db.close();
@@ -159,11 +170,13 @@ app.get("/products/:id", async (req, res) => {
     db = await getDBConnection();
     const product = await db.get("SELECT * FROM products WHERE id = ?", [id]);
     if (!product) {
-      res.type("text").status(404).send("Item not found.");
+      res.type("text").status(404)
+        .send("Item not found.");
     }
     res.json(product);
   } catch (err) {
-    res.type("text").status(500).send("Server error fetching product.");
+    res.type("text").status(500)
+      .send("Server error fetching product.");
   } finally {
     if (db) {
       await db.close();
@@ -175,9 +188,9 @@ app.get("/products/:id", async (req, res) => {
 app.post("/purchase", async (req, res) => {
   const validation = validatePurchase(req.body);
   if (!validation.valid) {
-    res.type("text").status(401).send(validation.error || "Invalid purchase request.");
+    res.type("text").status(401)
+      .send(validation.error || "Invalid purchase request.");
   }
-
   let db;
   try {
     db = await getDBConnection();
@@ -193,7 +206,8 @@ app.post("/purchase", async (req, res) => {
     if (db) {
       await db.run("ROLLBACK");
     }
-    res.type("text").status(500).json("Server error processing purchase.");
+    res.type("text").status(500)
+      .json("Server error processing purchase.");
   } finally {
     if (db) {
       await db.close();
@@ -205,7 +219,8 @@ app.post("/purchase", async (req, res) => {
 app.post("/profile/orders", async (req, res) => {
   const userId = req.body.userId;
   if (!userId) {
-    res.type("text").status(401).send("User not authenticated.");
+    res.type("text").status(401)
+      .send("User not authenticated.");
   }
 
   let db;
@@ -223,7 +238,8 @@ app.post("/profile/orders", async (req, res) => {
     }
     res.json(fullOrders);
   } catch (err) {
-    res.type("text").status(500).send("Server error fetching purchase history.");
+    res.type("text").status(500)
+      .send("Server error fetching purchase history.");
   } finally {
     if (db) {
       await db.close();
@@ -239,7 +255,8 @@ app.post("/feedback/submit/:id", async (req, res) => {
   const userId = req.body["user_id"];
   const orderId = req.body["transaction_id"];
   if (!rating || rating < 1 || rating > 5 || !comment || !userId || !orderId) {
-    res.type("text").status(400).send("Invalid feedback data.");
+    res.type("text").status(400)
+      .send("Invalid feedback data.");
   }
   let db;
   try {
@@ -247,15 +264,15 @@ app.post("/feedback/submit/:id", async (req, res) => {
     await validateFeedbackSubmission(db, itemId, userId, orderId);
     const now = new Date().toISOString();
     await db.run(
-      `INSERT INTO product_feedback
-       (product_id, user_id, transaction_id, rating, comment, date)
+      `INSERT INTO product_feedback (product_id, user_id, transaction_id, rating, comment, date)
        VALUES (?, ?, ?, ?, ?, ?)`,
       [itemId, userId, orderId, rating, comment, now]
     );
-    res.type("text").send("Feedback submitted successfully.");
+    res.type("text")
+      .send("Feedback submitted successfully.");
   } catch (err) {
-    console.error("Error submitting feedback:", err);
-    res.type("text").status(500).send("Server error submitting feedback.");
+    res.type("text").status(500)
+      .send("Server error submitting feedback.");
   } finally {
     if (db) {
       await db.close();
@@ -287,7 +304,8 @@ app.get("/feedback/products/:id", async (req, res) => {
     }
     res.json({average: rating, feedback: feedback});
   } catch (err) {
-    res.type("text").status(500).send("Server error loading feedback.");
+    res.type("text").status(500)
+      .send("Server error loading feedback.");
   } finally {
     if (db) {
       await db.close();
@@ -301,7 +319,8 @@ app.post("/feedback/check", async (req, res) => {
   const transactionId = req.body["transaction_id"];
   const userId = req.body["user_id"];
   if (!productId || !transactionId || !userId) {
-    res.type("text").status(400).send("Missing parameters.");
+    res.type("text").status(400)
+      .send("Missing parameters.");
   }
   let db;
   try {
@@ -314,7 +333,8 @@ app.post("/feedback/check", async (req, res) => {
     );
     res.json({exists: !!exists});
   } catch (err) {
-    res.type("text").status(500).send("Server error checking feedback.");
+    res.type("text").status(500)
+      .send("Server error checking feedback.");
   } finally {
     if (db) {
       await db.close();
@@ -328,7 +348,8 @@ app.post("/transactions/verify", async (req, res) => {
   const transactionId = req.body["transaction_id"];
   const userId = req.body["user_id"];
   if (!productId || !transactionId || !userId) {
-    res.type("text").status(400).send("Missing required fields.");
+    res.type("text").status(400)
+      .send("Missing required fields.");
   }
   let db;
   try {
@@ -346,7 +367,8 @@ app.post("/transactions/verify", async (req, res) => {
     }
     res.json({verified: true});
   } catch (err) {
-    res.type("text").status(500).send("Server error verifying purchase.");
+    res.type("text").status(500)
+      .send("Server error verifying purchase.");
   } finally {
     if (db) {
       await db.close();
@@ -371,7 +393,7 @@ async function getDBConnection() {
  * @param {string} search - Search query.
  * @param {string} category - Category filter.
  * @param {string} sortBy - Sort-by selection.
- * @returns {string|Array<string>} SQL query and params.
+ * @returns {Object{string, Array<string}} SQL query and params.
  */
 function buildQuery(search, category, sortBy) {
   let query = `
@@ -405,7 +427,7 @@ function buildQuery(search, category, sortBy) {
 /**
  * Validates purchase fields.
  * @param {Object} body - Request body. Should include all required fields.
- * @returns {{valid: boolean, error?: string}} Object indicating whether payload is
+ * @returns {Object{boolean, string?}} Object indicating whether payload is
  * valid. If invalid, includes an error message specifying the missing field.
  */
 function validatePurchase(body) {
@@ -433,7 +455,7 @@ async function insertTransaction(db, data) {
       data["exp_date"], data.cvv, data.total, data.date
     ]
   );
-  result.lastID;
+  return result.lastID;
 }
 
 /**
@@ -477,7 +499,7 @@ async function processCartItems(db, orderId, cart) {
  * @param {number} orderId - ID of the order to fetch items for.
  * @returns {Promise<Array<Object>>} Promise that resolves to an array of order items.
  */
-async function getOrderItems(db, orderId) {
+function getOrderItems(db, orderId) {
   return db.all(
     `SELECT ti.product_id AS itemId, ti.quantity, ti.price, p.name, p.image
      FROM transaction_items ti
@@ -500,26 +522,31 @@ async function getOrderItems(db, orderId) {
  */
 async function validateFeedbackSubmission(db, itemId, userId, orderId) {
   const product = await db.get("SELECT id FROM products WHERE id = ?", [itemId]);
-  if (!product) throw new Error("Product not found.");
-
+  if (!product) {
+    throw new Error("Product not found.");
+  }
   const transaction = await db.get(
     "SELECT id FROM transactions WHERE id = ? AND user_id = ?",
     [orderId, userId]
   );
-  if (!transaction) throw new Error("You do not own this transaction.");
-
+  if (!transaction) {
+    throw new Error("You do not own this transaction.");
+  }
   const item = await db.get(
     "SELECT id FROM transaction_items WHERE order_id = ? AND product_id = ?",
     [orderId, itemId]
   );
-  if (!item) throw new Error("Product not purchased in this transaction.");
-
+  if (!item) {
+    throw new Error("Product not purchased in this transaction.");
+  }
   const exists = await db.get(
     `SELECT id FROM product_feedback
      WHERE product_id = ? AND user_id = ? AND transaction_id = ?`,
     [itemId, userId, orderId]
   );
-  if (exists) throw new Error("Feedback already submitted for this item.");
+  if (exists) {
+    throw new Error("Feedback already submitted for this item.");
+  }
 }
 
 app.use(express.static("public"));
