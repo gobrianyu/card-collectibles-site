@@ -13,7 +13,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const PROFILE_API = "/profile/info";
   const ORDERS_API = "/profile/orders";
   const FB_CHECK_API = "/feedback/check";
@@ -24,6 +24,8 @@
   const CART_PAGE = "cart.html";
   const FEEDBACK_PAGE = "feedback.html?product=";
   const FEEDBACK_PAGE_ORDERID = "&order=";
+
+  const TAX = 0.1;
 
   let userId;
 
@@ -215,7 +217,7 @@
     qtyText.textContent = item.quantity;
     qtyText.prepend(qtyLabel);
     const priceText = gen("p");
-    const itemSubtotal = (item.price * item.quantity) * 1.1 / 100;
+    const itemSubtotal = (item.price * item.quantity) * 1 + TAX / 100;
     priceText.textContent = `$${itemSubtotal.toFixed(2)}`;
 
     const hasFeedback = await checkFeedbackExists(item.itemId, orderId);

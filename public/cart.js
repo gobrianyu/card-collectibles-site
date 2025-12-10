@@ -13,7 +13,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const ITEM_API = "/products/";
   const IMAGE_PATH = "img/";
   const ITEM_PAGE = "item.html?id=";
@@ -22,15 +22,13 @@
   const PROFILE_PAGE = "profile.html";
   const CHECKOUT_PAGE = "checkout.html";
 
-  let subtotal = 0;
-
   window.addEventListener("load", init);
 
   /**
    * Initialises the cart page by verifying login,
    * setting up buttons, and loading cart items.
    */
-  async function init() {
+  function init() {
     if (!isAuth()) {
       navToPage(LOGIN_PAGE);
     }
@@ -48,7 +46,7 @@
     if (cart.length === 0) {
       showEmptyCartUI();
     } else {
-      const { updatedCart, stockChanged } = await validateCartStock(cart);
+      const {updatedCart, stockChanged} = await validateCartStock(cart);
       if (updatedCart.length === 0) {
         saveCart(updatedCart);
         showEmptyCartUI();
@@ -63,7 +61,6 @@
       }
     }
   }
-
 
   /**
    * Validates the cart against current stock.
@@ -91,7 +88,7 @@
         stockChanged = true;
       }
     }
-    return { updatedCart, stockChanged };
+    return {updatedCart, stockChanged};
   }
 
   /**
@@ -109,7 +106,6 @@
       }
     }
   }
-
 
   /**
    * Displays the UI for an empty cart state.
@@ -175,8 +171,6 @@
     const card = gen("div");
     card.classList.add("cart-item-card");
 
-    subtotal += (item.price * quantity) / 100;
-
     const img = gen("img");
     img.classList.add("cart-item-img");
     img.src = IMAGE_PATH + item.image;
@@ -196,7 +190,7 @@
    * @returns {HTMLElement} DOM Element for item card's info section.
    */
   function buildCartItemInfo(item, quantity) {
-    const nameLink =  gen("a");
+    const nameLink = gen("a");
     nameLink.classList.add("cart-item-name");
     nameLink.href = ITEM_PAGE + item.id;
     nameLink.textContent = item.name;
@@ -219,7 +213,7 @@
     const removeBtn = gen("button");
     removeBtn.classList.add("remove-btn");
     removeBtn.textContent = "Remove";
-    removeBtn.addEventListener("click", () => {removeItem(item.id);});
+    removeBtn.addEventListener("click", () => removeItem(item.id));
 
     const info = gen("div");
     info.classList.add("cart-item-info");
@@ -287,8 +281,10 @@
    */
   function updateItemQuantity(id, newQty) {
     const cart = getCart();
-    const item = cart.find(i => i.id == id);
-    if (item) item.quantity = newQty;
+    const item = cart.find(i => Number(i.id) === Number(id));
+    if (item) {
+      item.quantity = newQty;
+    }
     saveCart(cart);
   }
 
@@ -298,7 +294,7 @@
   async function updateSubtotal() {
     const cart = getCart();
     let total = 0;
-    for (const { id, quantity } of cart) {
+    for (const {id, quantity} of cart) {
       const itemData = await getItemInfo(id);
       if (itemData) {
         total += (itemData.price * quantity) / 100;

@@ -12,7 +12,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const PROFILE_API = "/profile/info";
   const PRODUCT_API = "/products/";
   const FB_SUBMIT_API = "/feedback/submit/";
@@ -20,7 +20,6 @@
   const TRANSACTION_VERIFY_API = "/transactions/verify";
   const HOME_PAGE = "index.html";
   const LOGIN_PAGE = "login.html";
-  const PROFILE_PAGE = "profile.html";
 
   let selectedRating = 0;
   let itemId = null;
@@ -48,7 +47,7 @@
         if (!userId) {
           showBlockMsg("Unable to authenticate user.", true);
         } else {
-          const valid = await verifyFeedbackAccess(itemId, orderId, userId);
+          const valid = await verifyFeedbackAccess();
           if (!valid.allowed) {
             showBlockMsg(valid.reason, true);
           } else {
@@ -66,15 +65,13 @@
    * Verifies whether the user is allowed to leave feedback.
    * Checks that feedback has not already been submitted for this
    * transaction and that the user actually purchased the item.
-   * @param {string} productId - The product ID.
-   * @param {string} orderId - The transaction/order ID.
-   * @param {string} userId - The ID of the user submitting feedback.
-   * @returns {Promise<{allowed: boolean, reason?: string}>}
+   * @returns {Promise<{allowed: boolean, reason?: string}>} Returns object containing
+   * whether user is allowed or not and a reason if not.
    */
-  async function verifyFeedbackAccess(productId, orderId, userId) {
+  async function verifyFeedbackAccess() {
     try {
       const body = new FormData();
-      body.append("product_id", productId);
+      body.append("product_id", itemId);
       body.append("transaction_id", orderId);
       body.append("user_id", userId);
       const checkRes = await fetch(FB_CHECK_API, {method: "POST", body: body});

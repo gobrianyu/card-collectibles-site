@@ -14,7 +14,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const IMAGE_PATH = "img/";
   const ITEM_API = "/products/";
   const FEEDBACK_API = "/feedback/products/";
@@ -89,7 +89,7 @@
       buildItemInfo(data);
       buildStockInfo(data, auth);
       if (auth && data.stock > 0) {
-        id("buy-now-btn").addEventListener("click", () => buyNow(itemId));
+        id("buy-now-btn").addEventListener("click", buyNow);
       }
       await loadFeedback(itemId);
     } catch (err) {
@@ -153,6 +153,7 @@
    * @param {string} productId - ID of the product to load feedback for.
    */
   async function loadFeedback(productId) {
+    const summary = id("feedback-summary");
     try {
       const res = await fetch(FEEDBACK_API + productId);
       await statusCheck(res);
@@ -165,7 +166,6 @@
         list.appendChild(text);
       } else {
         const avg = Number(data.average);
-        const summary = id("feedback-summary");
         summary.innerHTML = "";
         summary.appendChild(buildAvgRating(avg, data.feedback.length));
         data.feedback.forEach(feedback => list.appendChild(buildFeedbackCard(feedback)));
@@ -268,9 +268,8 @@
   /**
    * Attempts to add the item to the user's cart.
    * Performs quantity validation and updates cart in localStorage.
-   * @param {string} itemId - ID of the item being added.
    */
-  function addToCart(itemId) {
+  function addToCart() {
     clearMsg();
     const quantity = parseInt(id("quantity").value);
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -282,21 +281,19 @@
       if (exists) {
         showErrorMsg("Item already in cart.");
         attachAddCartBtn();
+      } else if (quantity > stock) {
+        showErrorMsg(`Only ${stock} in stock.`);
+        attachAddCartBtn();
       } else {
-        if (quantity > stock) {
-          showErrorMsg(`Only ${stock} in stock.`);
-          attachAddCartBtn();
-        } else {
-          cart.push({id: itemId, quantity: quantity});
-          localStorage.setItem("cart", JSON.stringify(cart));
-          const button = id("add-cart-btn");
-          button.textContent = "See in Cart";
-          button.addEventListener("click", () => navToPage("cart.html"));
-          showSuccessMsg("Added to cart!");
-          setTimeout(() => {
-            clearMsg();
-          }, 2000);
-        }
+        cart.push({id: itemId, quantity: quantity});
+        localStorage.setItem("cart", JSON.stringify(cart));
+        const button = id("add-cart-btn");
+        button.textContent = "See in Cart";
+        button.addEventListener("click", () => navToPage("cart.html"));
+        showSuccessMsg("Added to cart!");
+        setTimeout(() => {
+          clearMsg();
+        }, 2000);
       }
     }
   }
@@ -306,15 +303,14 @@
    */
   function attachAddCartBtn() {
     const addCartBtn = id("add-cart-btn");
-    addCartBtn.addEventListener("click", () => addToCart(itemId), {once: true});
+    addCartBtn.addEventListener("click", addToCart, {once: true});
   }
 
   /**
    * Purchases the item directly by storing a temporary buy-now list
    * in localStorage and navigating to checkout.
-   * @param {string} itemId - ID of the item to buy immediately.
    */
-  function buyNow(itemId) {
+  function buyNow() {
     clearMsg();
     const quantity = parseInt(id("quantity").value);
     if (quantity <= 0) {
@@ -322,7 +318,7 @@
     } else if (quantity > stock) {
       showErrorMsg(`Only ${stock} in stock.`);
     } else {
-      localStorage.setItem("buy_now", JSON.stringify([{ id: itemId, quantity: quantity }]));
+      localStorage.setItem("buy_now", JSON.stringify([{id: itemId, quantity: quantity}]));
       navToPage("checkout.html");
     }
   }

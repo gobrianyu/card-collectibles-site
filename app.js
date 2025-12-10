@@ -277,11 +277,15 @@ app.get("/feedback/products/:id", async (req, res) => {
        ORDER BY pf.date DESC`,
       [id]
     );
+    let rating = 0;
     const avg = await db.get(
       "SELECT AVG(rating) AS avgRating FROM product_feedback WHERE product_id = ?",
       [id]
     );
-    res.json({average: avg?.avgRating || 0, feedback: feedback});
+    if (avg) {
+      rating = avg.avgRating;
+    }
+    res.json({average: rating, feedback: feedback});
   } catch (err) {
     res.type("text").status(500).send("Server error loading feedback.");
   } finally {

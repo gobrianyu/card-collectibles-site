@@ -33,7 +33,7 @@
    * based on auth state, a layout toggle button, and fetching products.
    * Also sets up filtering and sorting controls.
    */
-  async function init() {
+  function init() {
     const profileButton = id("profile-btn");
     if (isAuth()) {
       profileButton.textContent = "Profile";
@@ -209,7 +209,7 @@
    * Displays an error message in the product list section when
    * products cannot be loaded.
    */
-  async function showError() {
+  function showError() {
     const section = id("item-list");
     section.innerHTML = "";
     const msg = gen("p");
@@ -239,7 +239,7 @@
     const sortBy = id("sort-select").value;
     const category = id("filter-category").value;
     let url = PRODUCTS_API;
-    if (searchQuery)  {
+    if (searchQuery) {
       url += `search=${searchQuery}&`;
     }
     if (sortBy) {

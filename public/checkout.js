@@ -13,7 +13,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const ITEM_API = "/products/";
   const PROFILE_API = "/profile/info";
   const PURCHASE_API = "/purchase";
@@ -45,7 +45,6 @@
    */
   async function loadCheckoutItems() {
     cart = getCart();
-    // Navigates home if no items in cart to checkout.
     if (cart.length === 0) {
       navToPage(HOME_PAGE);
     }
@@ -103,10 +102,10 @@
 
   /**
    * Main event handler for payment confirmation. Returns user to cart page on failed payment.
-   * @param {Event} e - The click event from the confirm button.
+   * @param {Event} event - The click event from the confirm button.
    */
-  async function handlePayment(e) {
-    e.preventDefault();
+  function handlePayment(event) {
+    event.preventDefault();
     if (!formFilled()) {
       showError("Error: Missing fields.");
     } else {
@@ -195,7 +194,6 @@
     container.appendChild(returnBtn);
   }
 
-
   /**
    * Fetches the user ID of the currently authenticated user.
    * @returns {Promise<number|null>} The user ID, or null if authentication failed.
@@ -234,7 +232,9 @@
    */
   function validNumber(value, digits) {
     const str = String(value);
-    if (str.length !== digits) return false;
+    if (str.length !== digits) {
+      return false;
+    }
     for (let i = 0; i < str.length; i++) {
       const char = str[i];
       if (char < '0' || char > '9') {
@@ -244,32 +244,37 @@
     return true;
   }
 
-
   /**
    * Validates that a MM/YY expiration string is valid and not expired.
    * @param {string} value - Expiration date string in MM/YY format.
    * @returns {boolean} True if valid and not expired. False otherwise.
    */
   function validMMYY(value) {
-    if (value.length !== 5 || value[2] !== "/") return false;
-
+    if (value.length !== 5 || value[2] !== "/") {
+      return false;
+    }
     const mm = value.slice(0, 2);
     const yy = value.slice(3, 5);
 
-    if (isNaN(mm) || isNaN(yy)) return false;
-
+    if (isNaN(mm) || isNaN(yy)) {
+      return false;
+    }
     const month = Number(mm);
     const year = Number(yy);
 
-    if (month < 1 || month > 12) return false;
-
+    if (month < 1 || month > 12) {
+      return false;
+    }
     const now = new Date();
     const currentMonth = now.getMonth() + 1;
     const currentYear = now.getFullYear() % 100;
 
-    if (year < currentYear) return false;
-    if (year === currentYear && month < currentMonth) return false;
-
+    if (year < currentYear) {
+      return false;
+    }
+    if (year === currentYear && month < currentMonth) {
+      return false;
+    }
     return true;
   }
 
