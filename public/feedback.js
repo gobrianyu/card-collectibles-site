@@ -34,6 +34,7 @@
    * submitted) before rendering UI and attaching event handlers.
    */
   async function init() {
+    qs("h1").addEventListener("click", () => navToPage(HOME_PAGE));
     if (!isAuth()) {
       showBlockMsg("You must be signed in to leave feedback.", false);
     } else {
@@ -53,7 +54,6 @@
           } else {
             await loadItemName();
             initStarRating();
-            qs("h1").addEventListener("click", () => navToPage(HOME_PAGE));
             id("submit-btn").addEventListener("click", submitFeedback);
           }
         }

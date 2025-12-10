@@ -60,9 +60,9 @@
         container.appendChild(card);
       }
     }
+    id("items-total").textContent = `$${total.toFixed(2)}`;
     const tax = total * 0.1;
     total += tax;
-    id("items-total").textContent = `$${total.toFixed(2)}`;
     id("tax").textContent = `$${tax.toFixed(2)}`;
     qs("h4 span").textContent = `$${total.toFixed(2)}`;
   }
@@ -145,7 +145,7 @@
       body.append("card_number", id("card-number").value);
       body.append("exp_date", id("exp").value);
       body.append("cvv", id("cvv").value);
-      body.append("total", Number(id("order-total").textContent) * 100);
+      body.append("total", parseFloat(qs("h4 span").textContent.replace("$", "")) * 100);
       body.append("date", new Date().toISOString());
 
       const res = await fetch(PURCHASE_API, {method: "POST", body: body});

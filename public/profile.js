@@ -144,7 +144,7 @@
     const totalPara = gen("p");
     const totalBold = gen("strong");
     totalBold.textContent = "Order Total: ";
-    totalPara.textContent = (order.total / 100).toFixed(2);
+    totalPara.textContent = `$${(order.total / 100).toFixed(2)}`;
     totalPara.prepend(totalBold);
 
     const header = gen("div");

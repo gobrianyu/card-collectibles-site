@@ -322,6 +322,16 @@ h4,
   padding: 20px;
 }
 
+#not-found-view {
+  padding: 50px 0;
+  flex-direction: column;
+  text-align: center;
+}
+
+#not-found-view h2{
+  text-align: center;
+}
+
 hr {
   border: 1px solid rgb(34, 32, 32);
   width: 60%;
