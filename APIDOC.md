@@ -89,31 +89,6 @@ Body: `username=Example Name`
 - Returns 500: "Server error fetching user info" on server or database errors.
 
 
-## Get All Products
-**Request Format:** GET /products
-
-**Request Type:** GET
-
-**Returned Data Format:** JSON
-
-**Description:**
-Retrieves a list of all available products.
-
-**Example Request:**
-GET /products
-
-**Example Response:**
-```json
-[
-  {"id": 1, "name": "Rare Dragon Card", "price": 49.99, "category": "Fantasy", "stock": 10},
-  {"id": 2, "name": "Legendary Warrior", "price": 59.99, "category": "Battle", "stock": 5}
-]
-```
-
-**Error Handling:**
-- Returns 500: "Server error fetching products" on server or database failure.
-
-
 ## Search Products
 **Request Format:** GET /products/search?search=term&category=category&sort_by=option
 

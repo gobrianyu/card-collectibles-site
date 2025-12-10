@@ -26,6 +26,7 @@
   const FEEDBACK_PAGE_ORDERID = "&order=";
 
   const TAX = 0.1;
+  const ID_LENGTH = 8;
 
   let userId;
 
@@ -60,7 +61,7 @@
       const data = await res.json();
       userId = data.id;
       id("username").textContent = username;
-      id("user-id").textContent = data.id.toString().padStart(8, "0");
+      id("user-id").textContent = data.id.toString().padStart(ID_LENGTH, "0");
       id("email").textContent = data.email;
     } catch (err) {
       id("username").textContent = "Error";
@@ -132,7 +133,7 @@
     const idPara = gen("p");
     const idBold = gen("strong");
     idBold.textContent = "Order ID: ";
-    idPara.textContent = order.id.toString().padStart(8, "0");
+    idPara.textContent = order.id.toString().padStart(ID_LENGTH, "0");
     idPara.prepend(idBold);
 
     const datePara = gen("p");

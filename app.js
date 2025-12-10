@@ -35,6 +35,7 @@ const SORT_OPTIONS = {
 const REQUIRED_FIELDS = [
   "cart", "user_id", "name", "address", "card_number", "exp_date", "cvv", "total", "date"
 ];
+const MAX_STARS = 5;
 
 // Registers a new user from given username, email, and password.
 app.post("/auth/register", async (req, res) => {
@@ -115,23 +116,6 @@ app.post("/profile/info", async (req, res) => {
   } catch (err) {
     res.type("text").status(500)
       .send("Server error fetching user info.");
-  } finally {
-    if (db) {
-      await db.close();
-    }
-  }
-});
-
-// Returns list of all products.
-app.get("/products", async (_, res) => {
-  let db;
-  try {
-    db = await getDBConnection();
-    const products = await db.all("SELECT * FROM products");
-    res.json(products);
-  } catch (err) {
-    res.type("text").status(500)
-      .send("Server error fetching products.");
   } finally {
     if (db) {
       await db.close();
@@ -253,7 +237,7 @@ app.post("/feedback/submit/:id", async (req, res) => {
   const itemId = req.params.id;
   const userId = req.body["user_id"];
   const orderId = req.body["transaction_id"];
-  if (!rating || rating < 1 || rating > 5 || !comment || !userId || !orderId) {
+  if (!rating || rating <= 0 || rating > MAX_STARS || !comment || !userId || !orderId) {
     res.type("text").status(400)
       .send("Invalid feedback data.");
   }

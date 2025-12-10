@@ -23,6 +23,13 @@
   const CART_PAGE = "cart.html";
 
   const REQUIRED_FIELDS = ["name", "address", "city", "zip", "card-number", "exp", "cvv"];
+  const CARD_NUMBER_LENGTH = 16;
+  const MMYY_LENGTH = 5;
+  const CVV_LENGTH = 3;
+  const US_ZIP_LENGTH = 5;
+  const TAX = 0.1;
+  const ID_LENGTH = 8;
+  const MONTHS_PER_YEAR = 12;
 
   // Boolean value to check whether user is checking out from cart or from direct buy-now.
   let fromCart = true;
@@ -61,7 +68,7 @@
       }
     }
     id("items-total").textContent = `$${total.toFixed(2)}`;
-    const tax = total * 0.1;
+    const tax = total * TAX;
     total += tax;
     id("tax").textContent = `$${tax.toFixed(2)}`;
     qs("h4 span").textContent = `$${total.toFixed(2)}`;
@@ -179,7 +186,7 @@
     orderIdText.textContent = "Order ID: ";
 
     const orderIdFull = gen("p");
-    orderIdFull.textContent = orderId.toString().padStart(8, "0");
+    orderIdFull.textContent = orderId.toString().padStart(ID_LENGTH, "0");
     orderIdFull.prepend(orderIdText);
 
     const returnBtn = gen("button");
@@ -218,8 +225,9 @@
    */
   function validFormFormat() {
     return (
-      validNumber(id("zip").value, 5) &&
-      validNumber(id("card-number").value, 16) &&
+      validNumber(id("zip").value, US_ZIP_LENGTH) &&
+      validNumber(id("card-number").value, CARD_NUMBER_LENGTH) &&
+      validNumber(id("cvv").value, CVV_LENGTH) &&
       validMMYY(id("exp").value)
     );
   }
@@ -250,11 +258,11 @@
    * @returns {boolean} True if valid and not expired. False otherwise.
    */
   function validMMYY(value) {
-    if (value.length !== 5 || value[2] !== "/") {
+    if (value.length !== MMYY_LENGTH || value[2] !== "/") {
       return false;
     }
     const mm = value.slice(0, 2);
-    const yy = value.slice(3, 5);
+    const yy = value.slice(3, MMYY_LENGTH);
 
     if (isNaN(mm) || isNaN(yy)) {
       return false;
@@ -262,7 +270,7 @@
     const month = Number(mm);
     const year = Number(yy);
 
-    if (month < 1 || month > 12) {
+    if (month < 1 || month > MONTHS_PER_YEAR) {
       return false;
     }
     const now = new Date();
