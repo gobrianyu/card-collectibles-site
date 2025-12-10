@@ -188,6 +188,7 @@
    */
   function buildRating(avgRating) {
     const ratingDiv = gen("div");
+    ratingDiv.id = "rating";
     const numStars = Math.round(avgRating);
     for (let i = 0; i < MAX_STARS; i++) {
       const star = gen("span");
