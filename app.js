@@ -423,7 +423,7 @@ function buildQuery(search, category, sortBy) {
 /**
  * Validates purchase fields.
  * @param {Object} body - Request body. Should include all required fields.
- * @returns {{valid: boolean, error?: string}} Object indicating whether payload is
+ * @returns {{valid: boolean, error: string|undefined}} Object indicating whether payload is
  * valid. If invalid, includes an error message specifying the missing field.
  */
 function validatePurchase(body) {
