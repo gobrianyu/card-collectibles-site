@@ -47,7 +47,7 @@ app.post("/auth/register", async (req, res) => {
   }
   let db;
   try {
-    let db = await getDBConnection();
+    db = await getDBConnection();
     await db.run(
       "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
       [username, email, password]
@@ -249,9 +249,8 @@ app.post("/profile/orders", async (req, res) => {
 
 // Handles user feedback submission for a given item.
 app.post("/feedback/submit/:id", async (req, res) => {
+  const {rating, comment} = req.body;
   const itemId = req.params.id;
-  const rating = req.body.rating;
-  const comment = req.body.comment;
   const userId = req.body["user_id"];
   const orderId = req.body["transaction_id"];
   if (!rating || rating < 1 || rating > 5 || !comment || !userId || !orderId) {
@@ -294,15 +293,14 @@ app.get("/feedback/products/:id", async (req, res) => {
        ORDER BY pf.date DESC`,
       [id]
     );
-    let rating = 0;
     const avg = await db.get(
       "SELECT AVG(rating) AS avgRating FROM product_feedback WHERE product_id = ?",
       [id]
     );
     if (avg) {
-      rating = avg.avgRating;
+      res.json({average: avg.avgRating, feedback: feedback});
     }
-    res.json({average: rating, feedback: feedback});
+    res.json({average: 0, feedback: feedback});
   } catch (err) {
     res.type("text").status(500)
       .send("Server error loading feedback.");
@@ -344,10 +342,8 @@ app.post("/feedback/check", async (req, res) => {
 
 // Verify that the user purchased a specific product in a specific transaction
 app.post("/transactions/verify", async (req, res) => {
-  const productId = req.body["product_id"];
-  const transactionId = req.body["transaction_id"];
-  const userId = req.body["user_id"];
-  if (!productId || !transactionId || !userId) {
+  const {product_id: itemId, transaction_id: transactionId, user_id: userId} = req.body;
+  if (!itemId || !transactionId || !userId) {
     res.type("text").status(400)
       .send("Missing required fields.");
   }
@@ -360,7 +356,7 @@ app.post("/transactions/verify", async (req, res) => {
     );
     const item = await db.get(
       "SELECT * FROM transaction_items WHERE order_id = ? AND product_id = ?",
-      [transactionId, productId]
+      [transactionId, itemId]
     );
     if (!item || !transaction) {
       res.json({verified: false});
@@ -393,7 +389,7 @@ async function getDBConnection() {
  * @param {string} search - Search query.
  * @param {string} category - Category filter.
  * @param {string} sortBy - Sort-by selection.
- * @returns {Object{string, Array<string}} SQL query and params.
+ * @returns {{query: string, params: Array<string>}} SQL query and params.
  */
 function buildQuery(search, category, sortBy) {
   let query = `
@@ -427,7 +423,7 @@ function buildQuery(search, category, sortBy) {
 /**
  * Validates purchase fields.
  * @param {Object} body - Request body. Should include all required fields.
- * @returns {Object{boolean, string?}} Object indicating whether payload is
+ * @returns {{valid: boolean, error?: string}} Object indicating whether payload is
  * valid. If invalid, includes an error message specifying the missing field.
  */
 function validatePurchase(body) {

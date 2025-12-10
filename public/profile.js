@@ -217,7 +217,7 @@
     qtyText.textContent = item.quantity;
     qtyText.prepend(qtyLabel);
     const priceText = gen("p");
-    const itemSubtotal = (item.price * item.quantity) * 1 + TAX / 100;
+    const itemSubtotal = (item.price * item.quantity) * (1 + TAX) / 100;
     priceText.textContent = `$${itemSubtotal.toFixed(2)}`;
 
     const hasFeedback = await checkFeedbackExists(item.itemId, orderId);
