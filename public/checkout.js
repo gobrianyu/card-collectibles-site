@@ -146,6 +146,7 @@
       const body = new FormData();
       body.append("cart", JSON.stringify(cart));
       body.append("user_id", await fetchUserId());
+      body.append("pass", localStorage.getItem("pw"));
       body.append("name", id("name").value);
       const address = `${id("address").value}, ${id("city").value}, ${id("zip").value}`;
       body.append("address", address);

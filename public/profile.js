@@ -102,6 +102,7 @@
   async function getOrders() {
     const body = new FormData();
     body.append("userId", userId);
+    body.append("pass", localStorage.getItem("pw"));
     const res = await fetch(ORDERS_API, {method: "POST", body: body});
     await statusCheck(res);
     return res.json();

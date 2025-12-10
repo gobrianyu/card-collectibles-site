@@ -33,7 +33,7 @@ const SORT_OPTIONS = {
   "rating": "avg_rating DESC"
 };
 const REQUIRED_FIELDS = [
-  "cart", "user_id", "name", "address", "card_number", "exp_date", "cvv", "total", "date"
+  "cart", "user_id", "name", "address", "card_number", "exp_date", "cvv", "total", "date", "pass"
 ];
 const MAX_STARS = 5;
 
@@ -83,7 +83,7 @@ app.post("/auth/login", async (req, res) => {
       res.type("text").status(401)
         .send("Login information is incorrect.");
     }
-    res.json({success: true, username: user.username});
+    res.json({success: true, username: user.username, pass: encodePassword(user.password)});
   } catch (err) {
     res.type("text").status(500)
       .send("Server error during login.");
@@ -116,6 +116,23 @@ app.post("/profile/info", async (req, res) => {
   } catch (err) {
     res.type("text").status(500)
       .send("Server error fetching user info.");
+  } finally {
+    if (db) {
+      await db.close();
+    }
+  }
+});
+
+// Returns list of all products.
+app.get("/products", async (_, res) => {
+  let db;
+  try {
+    db = await getDBConnection();
+    const products = await db.all("SELECT * FROM products");
+    res.json(products);
+  } catch (err) {
+    res.type("text").status(500)
+      .send("Server error fetching products.");
   } finally {
     if (db) {
       await db.close();
@@ -170,8 +187,9 @@ app.get("/products/:id", async (req, res) => {
 
 // Processes a purchase transaction.
 app.post("/purchase", async (req, res) => {
-  const validation = validatePurchase(req.body);
-  if (!validation.valid) {
+  const validPurchase = validatePurchase(req.body);
+  const validUser = await validateUser(req.body["user_id"], req.body.pass);
+  if (!validPurchase || !validUser) {
     res.type("text").status(401)
       .send("Invalid purchase request.");
   }
@@ -202,11 +220,12 @@ app.post("/purchase", async (req, res) => {
 // Retrieves purchase history for a given user.
 app.post("/profile/orders", async (req, res) => {
   const userId = req.body.userId;
-  if (!userId) {
+  const pass = req.body.pass;
+  const validated = await validateUser(userId, pass);
+  if (!validated) {
     res.type("text").status(401)
       .send("User not authenticated.");
   }
-
   let db;
   try {
     db = await getDBConnection();
@@ -214,7 +233,6 @@ app.post("/profile/orders", async (req, res) => {
       "SELECT id, total, date FROM transactions WHERE user_id = ? ORDER BY date DESC",
       [userId]
     );
-
     const fullOrders = [];
     for (let order of orders) {
       const items = await getOrderItems(db, order.id);
@@ -407,16 +425,60 @@ function buildQuery(search, category, sortBy) {
 /**
  * Validates purchase fields.
  * @param {Object} body - Request body. Should include all required fields.
- * @returns {{valid: boolean}} Object indicating whether payload is
- * valid. If invalid.
+ * @returns {boolean} Whether payload is valid.
  */
 function validatePurchase(body) {
   for (let field of REQUIRED_FIELDS) {
     if (!body[field]) {
-      return {valid: false};
+      return false;
     }
   }
-  return {valid: true};
+  return true;
+}
+
+/**
+ * Validates user from given ID and encoded password.
+ * @param {number} userId - User ID.
+ * @param {string} password - Encoded password.
+ * @returns {Promise<boolean>} Whether the user is validated.
+ */
+async function validateUser(userId, password) {
+  let db;
+  try {
+    db = await getDBConnection();
+    const user = await db.get(
+      "SELECT * FROM users WHERE id = ? AND password = ?",
+      [userId, decodePassword(password)]
+    );
+    if (!user) {
+      return false;
+    }
+    return true;
+  } catch (err) {
+    return false;
+  } finally {
+    if (db) {
+      await db.close();
+    }
+  }
+}
+
+/**
+ * Encodes string.
+ * @param {string} password - Password to encode.
+ * @returns {string} Encoded string.
+ */
+function encodePassword(password) {
+  return btoa(password);
+}
+
+/**
+ * Decodes string.
+ * @param {string} string - String to decode.
+ * @returns {string} Decoded string.
+ */
+function decodePassword(string) {
+  return atob(string);
 }
 
 /**

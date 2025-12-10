@@ -89,6 +89,31 @@ Body: `username=Example Name`
 - Returns 500: "Server error fetching user info" on server or database errors.
 
 
+## Get All Products
+**Request Format:** GET /products
+
+**Request Type:** GET
+
+**Returned Data Format:** JSON
+
+**Description:**
+Retrieves a list of all available products.
+
+**Example Request:**
+GET /products
+
+**Example Response:**
+```json
+[
+  {"id": 1, "name": "Rare Dragon Card", "price": 49.99, "category": "Fantasy", "stock": 10},
+  {"id": 2, "name": "Legendary Warrior", "price": 59.99, "category": "Battle", "stock": 5}
+]
+```
+
+**Error Handling:**
+- Returns 500: "Server error fetching products" on server or database failure.
+
+
 ## Search Products
 **Request Format:** GET /products/search?search=term&category=category&sort_by=option
 
@@ -155,7 +180,7 @@ GET /products/2
 **Description:**
 Submits a purchase transaction for processing.
 Requires the following fields:
-`cart`, `user_id`, `name`, `address`, `card_number`, `exp_date`, `cvv`, `total`, `date`.
+`cart`, `user_id`, `pass`, `name`, `address`, `card_number`, `exp_date`, `cvv`, `total`, `date`.
 
 **Example Request:**
 POST /purchase
@@ -164,8 +189,9 @@ Body:
 ```json
 {
   "user_id": 2,
-  "name": "Brian Yu",
-  "address": "123 Card St",
+  "pass": "YWJjMTIz",
+  "name": "Example Name",
+  "address": "123 Card St.",
   "card_number": "1234123412341234",
   "exp_date": "01/26",
   "cvv": "123",
@@ -181,7 +207,7 @@ Body:
 ```
 
 **Error Handling:**
-- Returns 401 if required fields are missing.
+- Returns 401 if required fields are missing or if user is not validated.
 - Returns 500: "Server error processing purchase" if transaction fails or rollback occurs.
 
 
@@ -198,7 +224,13 @@ Retrieves all completed orders for a specific user, including purchased items.
 **Example Request:**
 POST /profile/orders
 
-Body: `userId=1`
+Body:
+```json
+{
+  "userId": 1,
+  "pass": "YWJjMTIz"
+}
+```
 
 **Example Response:**
 ```json

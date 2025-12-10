@@ -54,6 +54,7 @@
       const data = await res.json();
       if (data.success) {
         localStorage.setItem("auth", data.username);
+        localStorage.setItem("pw", data.pass);
         navToPage(HOME_PAGE);
       } else {
         showErrorMsg("Invalid email or password.");
