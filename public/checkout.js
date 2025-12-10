@@ -153,7 +153,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.orderId;
-    } catch {
+    } catch (err) {
       return null;
     }
   }
@@ -209,7 +209,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.id;
-    } catch {
+    } catch (err) {
       return null;
     }
   }
@@ -292,7 +292,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data;
-    } catch {
+    } catch (err) {
       return null;
     }
   }

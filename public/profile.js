@@ -60,7 +60,7 @@
       id("username").textContent = username;
       id("user-id").textContent = data.id.toString().padStart(8, "0");
       id("email").textContent = data.email;
-    } catch {
+    } catch (err) {
       id("username").textContent = "Error";
       id("email").textContent = "Error";
     }
@@ -85,7 +85,7 @@
           orderList.appendChild(orderCard);
         }
       }
-    } catch {
+    } catch (err) {
       const errText = gen("p");
       errText.textContent = "Error loading orders. Try again later.";
       orderList.appendChild(errText);
@@ -256,7 +256,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.exists;
-    } catch {
+    } catch (err) {
       return false;
     }
   }

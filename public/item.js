@@ -92,7 +92,7 @@
         id("buy-now-btn").addEventListener("click", () => buyNow(itemId));
       }
       await loadFeedback(itemId);
-    } catch {
+    } catch (err) {
       showErrorView();
     }
   }
@@ -170,7 +170,7 @@
         summary.appendChild(buildAvgRating(avg, data.feedback.length));
         data.feedback.forEach(feedback => list.appendChild(buildFeedbackCard(feedback)));
       }
-    } catch {
+    } catch (err) {
       summary.textContent = "Error loading feedback.";
     }
   }
@@ -253,7 +253,7 @@
    */
   function showErrorView() {
     id("item-view").classList.add("hidden");
-    id("404-view").classList.remove("hidden");
+    id("not-found-view").classList.remove("hidden");
   }
 
   /**

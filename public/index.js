@@ -176,7 +176,7 @@
         return avgRating;
       }
       return null;
-    } catch {
+    } catch (err) {
       return null;
     }
   }

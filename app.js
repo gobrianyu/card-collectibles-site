@@ -52,7 +52,7 @@ app.post("/auth/register", async (req, res) => {
       [username, email, password]
     );
     res.json({success: true});
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error creating user.");
   } finally {
     if (db) {
@@ -76,10 +76,10 @@ app.post("/auth/login", async (req, res) => {
       [email, password]
     );
     if (!user) {
-      res.status(401).send("Login information is incorrect.");
+      res.type("text").status(401).send("Login information is incorrect.");
     }
     res.json({success: true, username: user.username});
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error during login.");
   } finally {
     if (db) {
@@ -104,7 +104,7 @@ app.post("/profile/info", async (req, res) => {
       res.type("text").status(404).send("User not found.");
     }
     res.json(userInfo);
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error fetching user info.");
   } finally {
     if (db) {
@@ -151,42 +151,6 @@ app.get("/products/search", async (req, res) => {
   }
 });
 
-/**
- * Builds SQL query with parameters with given user search and filters.
- * @param {string} search - Search query.
- * @param {string} category - Category filter.
- * @param {string} sortBy - Sort-by selection.
- * @returns {string|Array<string>} SQL query and params.
- */
-function buildQuery(search, category, sortBy) {
-  let query = `
-    SELECT p.*, IFNULL(AVG(f.rating), 0) AS avg_rating
-    FROM products p
-    LEFT JOIN product_feedback f ON p.id = f.product_id
-    WHERE 1=1
-  `;
-  let params = [];
-
-  if (search) {
-    query += " AND (p.name LIKE ? OR p.category LIKE ? OR p.description LIKE ?)";
-    const fuzzySearch = `%${search}%`;
-    params.push(fuzzySearch, fuzzySearch, fuzzySearch);
-  }
-
-  if (category && category !== "all") {
-    query += " AND p.category = ?";
-    params.push(category);
-  }
-
-  query += " GROUP BY p.id";
-
-  if (sortBy && SORT_OPTIONS[sortBy]) {
-    query += ` ORDER BY ${SORT_OPTIONS[sortBy]}`;
-  }
-
-  return {query, params};
-}
-
 // Fetches details for a specific product.
 app.get("/products/:id", async (req, res) => {
   const id = req.params.id;
@@ -225,7 +189,7 @@ app.post("/purchase", async (req, res) => {
     await db.run("COMMIT");
 
     res.json({orderId: orderId});
-  } catch {
+  } catch (err) {
     if (db) {
       await db.run("ROLLBACK");
     }
@@ -258,7 +222,7 @@ app.post("/profile/orders", async (req, res) => {
       fullOrders.push({id: order.id, date: order.date, total: order.total, items: items});
     }
     res.json(fullOrders);
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error fetching purchase history.");
   } finally {
     if (db) {
@@ -291,7 +255,7 @@ app.post("/feedback/submit/:id", async (req, res) => {
     res.type("text").send("Feedback submitted successfully.");
   } catch (err) {
     console.error("Error submitting feedback:", err);
-    res.status(500).send("Server error submitting feedback.");
+    res.type("text").status(500).send("Server error submitting feedback.");
   } finally {
     if (db) {
       await db.close();
@@ -319,7 +283,6 @@ app.get("/feedback/products/:id", async (req, res) => {
     );
     res.json({average: avg?.avgRating || 0, feedback: feedback});
   } catch (err) {
-    console.error("Error loading feedback:", err);
     res.type("text").status(500).send("Server error loading feedback.");
   } finally {
     if (db) {
@@ -346,7 +309,7 @@ app.post("/feedback/check", async (req, res) => {
       [productId, userId, transactionId]
     );
     res.json({exists: !!exists});
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error checking feedback.");
   } finally {
     if (db) {
@@ -378,7 +341,7 @@ app.post("/transactions/verify", async (req, res) => {
       res.json({verified: false});
     }
     res.json({verified: true});
-  } catch {
+  } catch (err) {
     res.type("text").status(500).send("Server error verifying purchase.");
   } finally {
     if (db) {
@@ -397,6 +360,42 @@ async function getDBConnection() {
     driver: sqlite3.Database
   });
   return db;
+}
+
+/**
+ * Builds SQL query with parameters with given user search and filters.
+ * @param {string} search - Search query.
+ * @param {string} category - Category filter.
+ * @param {string} sortBy - Sort-by selection.
+ * @returns {string|Array<string>} SQL query and params.
+ */
+function buildQuery(search, category, sortBy) {
+  let query = `
+    SELECT p.*, IFNULL(AVG(f.rating), 0) AS avg_rating
+    FROM products p
+    LEFT JOIN product_feedback f ON p.id = f.product_id
+    WHERE 1=1
+  `;
+  let params = [];
+
+  if (search) {
+    query += " AND (p.name LIKE ? OR p.category LIKE ? OR p.description LIKE ?)";
+    const fuzzySearch = `%${search}%`;
+    params.push(fuzzySearch, fuzzySearch, fuzzySearch);
+  }
+
+  if (category && category !== "all") {
+    query += " AND p.category = ?";
+    params.push(category);
+  }
+
+  query += " GROUP BY p.id";
+
+  if (sortBy && SORT_OPTIONS[sortBy]) {
+    query += ` ORDER BY ${SORT_OPTIONS[sortBy]}`;
+  }
+
+  return {query, params};
 }
 
 /**

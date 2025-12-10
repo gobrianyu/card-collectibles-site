@@ -90,7 +90,7 @@
         return {allowed: true};
       }
       return {allowed: false, reason: "You cannot leave feedback on this purchase."};
-    } catch {
+    } catch (err) {
       return {allowed: false, reason: "Unable to verify your order. Try again later."};
     }
   }
@@ -108,7 +108,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.id;
-    } catch {
+    } catch (err) {
       return null;
     }
   }
@@ -122,7 +122,7 @@
       await statusCheck(res);
       const data = await res.json();
       id("item-name").textContent = `Leaving Feedback for: ${data.name}`;
-    } catch {
+    } catch (err) {
       id("item-name").textContent = "Could not load item name.";
     }
   }
@@ -172,7 +172,7 @@
         const res = await fetch(FB_SUBMIT_API + itemId, {method: "POST", body: body});
         await statusCheck(res);
         showBlockMsg("Your feedback has been submitted!", true);
-      } catch {
+      } catch (err) {
         id("error-msg").textContent = "Error submitting feedback";
         id("submit-btn").disabled = false;
       }

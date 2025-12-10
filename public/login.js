@@ -13,7 +13,7 @@
 
 "use strict";
 
-(function () {
+(function() {
   const LOGIN_API = "/auth/login";
   const HOME_PAGE = "index.html";
 
