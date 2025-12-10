@@ -65,7 +65,7 @@
    * Verifies whether the user is allowed to leave feedback.
    * Checks that feedback has not already been submitted for this
    * transaction and that the user actually purchased the item.
-   * @returns {Promise<{allowed: boolean, reason: string|undefined}>} Returns object containing
+   * @returns {Promise<{allowed: boolean, reason: string}>} Returns object containing
    * whether user is allowed or not and a reason if not.
    */
   async function verifyFeedbackAccess() {
@@ -84,7 +84,7 @@
       await statusCheck(verifyRes);
       const verifyData = await verifyRes.json();
       if (verifyData.verified) {
-        return {allowed: true};
+        return {allowed: true, reason: "Verified!"};
       }
       return {allowed: false, reason: "You cannot leave feedback on this purchase."};
     } catch (err) {

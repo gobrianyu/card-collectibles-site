@@ -189,7 +189,7 @@ app.post("/purchase", async (req, res) => {
   const validation = validatePurchase(req.body);
   if (!validation.valid) {
     res.type("text").status(401)
-      .send(validation.error || "Invalid purchase request.");
+      .send("Invalid purchase request.");
   }
   let db;
   try {
@@ -423,13 +423,13 @@ function buildQuery(search, category, sortBy) {
 /**
  * Validates purchase fields.
  * @param {Object} body - Request body. Should include all required fields.
- * @returns {{valid: boolean, error: string|undefined}} Object indicating whether payload is
- * valid. If invalid, includes an error message specifying the missing field.
+ * @returns {{valid: boolean}} Object indicating whether payload is
+ * valid. If invalid.
  */
 function validatePurchase(body) {
   for (let field of REQUIRED_FIELDS) {
     if (!body[field]) {
-      return {valid: false, error: `Missing field: ${field}`};
+      return {valid: false};
     }
   }
   return {valid: true};
