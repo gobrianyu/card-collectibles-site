@@ -28,7 +28,7 @@
     if (isAuth()) {
       navToPage(HOME_PAGE);
     } else {
-      id("login-form").addEventListener("submit", handleLogin);
+      id("auth-form").addEventListener("submit", handleLogin);
       qs("header h1").addEventListener("click", () => navToPage(HOME_PAGE));
     }
   }
@@ -52,9 +52,8 @@
       const res = await fetch(LOGIN_API, {method: "POST", body: body});
       await statusCheck(res);
       const data = await res.json();
-      if (data.auth) {
+      if (data.success) {
         localStorage.setItem("auth", data.username);
-        console.log(data.username);
         navToPage(HOME_PAGE);
       } else {
         showErrorMsg("Invalid email or password.");

@@ -92,7 +92,7 @@
         id("buy-now-btn").addEventListener("click", () => buyNow(itemId));
       }
       await loadFeedback(itemId);
-    } catch (err) {
+    } catch {
       showErrorView();
     }
   }
@@ -352,7 +352,7 @@
   }
 
   /**
-   * Clears the error message box UI.
+   * Clears the error or success message.
    */
   function clearMsg() {
     const message = id("message");

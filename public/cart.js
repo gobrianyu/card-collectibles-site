@@ -160,7 +160,7 @@
       const res = await fetch(ITEM_API + itemId);
       await statusCheck(res);
       return await res.json();
-    } catch (err) {
+    } catch {
       return null;
     }
   }

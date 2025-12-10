@@ -240,7 +240,7 @@
     const category = id("filter-category").value;
     let url = PRODUCTS_API;
     if (searchQuery)  {
-      url += `name=${searchQuery}&`;
+      url += `search=${searchQuery}&`;
     }
     if (sortBy) {
       url += `sort_by=${sortBy}&`;

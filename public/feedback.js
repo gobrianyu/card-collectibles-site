@@ -86,11 +86,11 @@
       const verifyRes = await fetch(TRANSACTION_VERIFY_API, {method: "POST", body: body});
       await statusCheck(verifyRes);
       const verifyData = await verifyRes.json();
-      if (!verifyData.verified) {
-        return {allowed: false, reason: "You cannot leave feedback on this purchase."};
+      if (verifyData.verified) {
+        return {allowed: true};
       }
-      return {allowed: true};
-    } catch (err) {
+      return {allowed: false, reason: "You cannot leave feedback on this purchase."};
+    } catch {
       return {allowed: false, reason: "Unable to verify your order. Try again later."};
     }
   }
@@ -108,7 +108,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.id;
-    } catch (err) {
+    } catch {
       return null;
     }
   }

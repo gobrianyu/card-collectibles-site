@@ -1,0 +1,41 @@
+<!--
+  register.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the registration page for Card Collectibles.
+  It provides a form for new users to create an account. Users
+  must enter their name, email, and password. On successful
+  registration, users will be redirected to the login page.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sign Up | Card Collectibles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="register.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Card Collectibles</h1>
+    </header>
+    <main>
+      <section id="auth-box">
+        <h2>Sign Up</h2>
+        <form id="auth-form">
+          <input type="text" id="username" placeholder="Enter your username" required>
+          <input type="email" id="email" placeholder="Enter your email" required>
+          <input type="password" id="password" placeholder="Enter your password" required>
+          <button type="submit" class="wide-btns">Sign Up</button>
+        </form>
+        <p id="message" class="hidden"></p>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+      </section>
+    </main>
+  </body>
+</html>

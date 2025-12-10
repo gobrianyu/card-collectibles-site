@@ -1,0 +1,45 @@
+<!--
+  profile.html
+  ------------------------------
+  Author: Brian Yu
+  Date: 2025-12-06
+  CSE 154 AC
+
+  This is the user profile page for Card Collectibles.
+  It shows the user's account information, including username,
+  email, and user ID, and a history of past orders. It also
+  includes a logout button.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Profile | Card Collectibles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="profile.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Card Collectibles</h1>
+      <button id="cart-btn">Cart</button>
+    </header>
+
+    <main>
+      <section id="user-info-box">
+        <h2>Profile</h2>
+        <p><strong>Username:</strong> <span id="username">Loading...</span></p>
+        <p><strong>User ID:</strong> <span id="user-id">Loading...</span></p>
+        <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+      </section>
+      <section id="order-history-box">
+        <h2>Order History</h2>
+        <div id="order-list">
+          <p>Loading orders...</p>
+        </div>
+      </section>
+      <button id="logout-btn" class="large-btns">Log Out</button>
+    </main>
+  </body>
+</html>

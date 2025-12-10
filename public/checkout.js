@@ -149,12 +149,11 @@
       body.append("total", Number(id("order-total").textContent) * 100);
       body.append("date", new Date().toISOString());
 
-      const res = await fetch(PURCHASE_API, { method: "POST", body });
+      const res = await fetch(PURCHASE_API, {method: "POST", body: body});
       await statusCheck(res);
-
       const data = await res.json();
       return data.orderId;
-    } catch (err) {
+    } catch {
       return null;
     }
   }
@@ -210,7 +209,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data.id;
-    } catch (err) {
+    } catch {
       return null;
     }
   }
@@ -293,7 +292,7 @@
       await statusCheck(res);
       const data = await res.json();
       return data;
-    } catch (err) {
+    } catch {
       return null;
     }
   }
