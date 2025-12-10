@@ -9,6 +9,8 @@
  * It provides product searching, sorting, and category filtering as well
  * as dynamic product display with grid/list toggle and average ratings
  * for each product.
+ *
+ * All images used in this project are courtesy of https://www.tcgplayer.com/.
  */
 
 "use strict";
