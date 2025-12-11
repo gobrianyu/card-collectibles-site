@@ -11,6 +11,7 @@
  * for each product.
  *
  * All images used in this project are courtesy of https://www.tcgplayer.com/.
+ * Background image is mine :)
  */
 
 "use strict";
