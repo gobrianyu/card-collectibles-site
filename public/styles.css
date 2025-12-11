@@ -3,6 +3,9 @@ body {
   margin: 0;
   padding: 0;
   background-color: #f9f9f9;
+  background-image: url("img/bg_trans.png");
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 header {
@@ -11,7 +14,7 @@ header {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background-color: #030303;
+  background-color: #db81c9;
   color: white;
   display: flex;
   justify-content: space-between;
@@ -40,7 +43,7 @@ header h1 {
 button,
 .large-btns,
 .wide-btns {
-  background-color: #404040;
+  background-color: #78265a;
   color: white;
   border: none;
   cursor: pointer;
@@ -67,7 +70,7 @@ button {
 
 button:hover,
 .large-btns:hover {
-  background-color: #505050;
+  background-color: #478730;
 }
 
 #search-filter {
@@ -211,7 +214,9 @@ select {
   display: flex;
   flex-wrap: wrap;
   padding: 40px;
-  background-color: #f9f9f9;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
   gap: 40px;
 }
 

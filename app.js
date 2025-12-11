@@ -283,7 +283,6 @@ app.post("/feedback/submit/:id", async (req, res) => {
 
 // Get list of all feedback for a given item.
 app.get("/feedback/products/:id", async (req, res) => {
-  const id = req.params.id;
   let db;
   try {
     db = await getDBConnection();
@@ -293,16 +292,17 @@ app.get("/feedback/products/:id", async (req, res) => {
        JOIN users u ON u.id = pf.user_id
        WHERE pf.product_id = ?
        ORDER BY pf.date DESC`,
-      [id]
+      [req.params.id]
     );
     const avg = await db.get(
       "SELECT AVG(rating) AS avgRating FROM product_feedback WHERE product_id = ?",
-      [id]
+      [req.params.id]
     );
     if (avg) {
       res.json({average: avg.avgRating, feedback: feedback});
+    } else {
+      res.json({average: 0, feedback: feedback});
     }
-    res.json({average: 0, feedback: feedback});
   } catch (err) {
     res.type("text").status(500)
       .send("Server error loading feedback.");
